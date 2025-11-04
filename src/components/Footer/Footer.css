@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme{
+    --color-primary: #37bcf9;
+}
+
+@layer base{
+    @font-face {
+            font-family: "TrebuchetMS";
+            src: url('../../css/fonts/TrebuchetMS.ttf');
+            font-weight: normal;
+            font-style: normal;
+        }
+                @font-face {
+                    font-family: "BebasNeue";
+                    src: url('../../css/fonts/BebasNeue.otf');
+                    font-weight: normal;
+                    font-style: normal;
+                }
+}
+
+.footer-box{
+    font-family: "TrebuchetMs";
+    @apply
+    flex-1
+    h-96
+    m-10
+    text-center
+    text-white
+    
+
+    
+    ;
+}
+.footer-header{
+    font-family: "BebasNeue";
+    background: url("../../css/img/pxgray.png"),white;
+   @apply
+   tracking-wide
+   text-center
+   text-4xl
+   text-black
+   rounded-md
+   p-1.5
+   mb-4
+   pt-2
+   ;
+}
+.footer-menu{
+    @apply
+    text-left 
+    m-5 
+    text-2xl
+    ;
+    li{
+    @apply
+    mt-3
+    p-1
+    border-b-2
+    border-gray-400
+    transition
+    duration-300
+    ;
+    a{
+       @apply
+       block
+       h-10
+       transition
+       duration-300 
+       text-primary
+       hover:text-white
+       ;
+    }
+    }
+}
+
+.browsers{
+    
+    a{
+    @apply
+    flex-1
+    mb-1.5
+    ;
+    img{
+        @apply
+        w-11
+        ;
+    }
+    }
+}

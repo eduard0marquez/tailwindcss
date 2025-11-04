@@ -1,0 +1,101 @@
+@import "tailwindcss" ;
+
+@theme  {
+    --color-primary: #37bcf9;
+   --animate-spin: spin 2s linear infinite;
+   --animate-from-bellow: fromBellow 500ms linear ;
+   --animate-from-right: fromRight 500ms linear;
+     --breakpoint-xs: 768px;
+       @keyframes fromBellow {
+        0%{
+         transform: translateY(0%);
+        }
+        50%{
+           transform: translateY(200%);
+        }
+        100%{
+            transform: translateY(0%);
+        }
+       }
+       @keyframes fromRight{
+        0%{
+            transform: translateX(200%);
+        }
+        100%{
+            transform: translateX(0%);
+        }
+       }
+       
+    }
+    
+
+
+
+@utility menu-item {
+    @apply 
+    mr-5 
+    ml-5 
+    tracking-wider 
+    flex-none
+    max-[768px]:flex-1
+    ;
+}
+
+@utility menu-item-a{
+    @apply
+    block 
+    transition 
+    duration-200
+    hover:text-primary 
+    transform 
+    hover:scale-125
+    ;
+}
+
+
+
+
+@layer base{
+   body{
+        background-image: url('../../css/img/pattern.png');
+    }
+
+    @font-face{
+    font-family: "TrebuchetMS";
+    src: url('../../css/fonts/TrebuchetMS.ttf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face{
+    font-family: "BebasNeue";
+    src: url('../../css/fonts/BebasNeue.otf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face{
+    font-family: "WebSymbolsRegular";
+    src: url('../../css/fonts/websymbols-regular-webfont.eot');
+    src: url('../../css/fonts/websymbols-regular-webfont.eot?#iefix') format('embedded-opentype'),
+         url('../../css/fonts/websymbols-regular-webfont.woff') format('woff'),
+         url('../../css/fonts/websymbols-regular-webfont.ttf') format('truetype'),
+         url('../../css/fonts/websymbols-regular-webfont.svg#WebSymbolsRegular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.symbol{
+    font-family: "WebSymbolsRegular";
+}
+.bebas{
+    font-family: "BebasNeue";
+}
+.trebuchet{
+    font-family: "TrebuchetMS";
+}
+
+
+}
+
+

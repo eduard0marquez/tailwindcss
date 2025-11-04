@@ -1,0 +1,247 @@
+@import "tailwindcss" ;
+
+@theme{
+    --color-primary: #37bcf9;
+    --shadow-primary: 0px 3px 1px 1px #393d3f;
+    --animate-bg-banner:bg-banner 10s linear;
+    --animate-text-banner:showBannerText 10s linear;
+    --animate-card-icon:showcardIcon 300ms linear;
+    --animate-card-category:showcardCategory 400ms linear;
+    --animate-card-description:showcardDesc 400ms linear;
+   
+
+    @keyframes showcardDesc{
+        from {transform:translateX(-100%)} 
+        to {transform:translateX(0%)}
+    }
+
+    @keyframes showcardCategory{
+        from {transform:translateY(-300%)} 
+        to {transform:translateY(0%)}
+    }
+
+    @keyframes showcardIcon{
+        from {transform:translateY(-200%)} 
+        to {transform:translateY(0%)}
+    }
+
+    @keyframes bg-banner{
+        0%{ background-position:0px 0px}
+        100%{background-position: -200px -200px}
+    }
+    @keyframes showBannerText{
+        0%{transform:translateX(-600%) scale(5,5);opacity:1}
+        50%{transform:translateX(600%)scale(5, 5);opacity:1}
+        75%{transform:translateX(-600%)scale(5,5);text-shadow:none;color:transparent;opacity:0}
+        100%{transform:translateX(0%)scale(1,1);text-shadow:2px 2px 1px black;color:white;opacity:1}
+    }
+}
+
+@layer base{
+    @font-face {
+            font-family: "TrebuchetMS";
+            src: url('../../css/fonts/TrebuchetMS.ttf');
+            font-weight: normal;
+            font-style: normal;
+        }
+    
+        @font-face {
+            font-family: "BebasNeue";
+            src: url('../../css/fonts/BebasNeue.otf');
+            font-weight: normal;
+            font-style: normal;
+        }
+    
+        @font-face {
+            font-family: "WebSymbolsRegular";
+            src: url('../../css/fonts/websymbols-regular-webfont.eot');
+            src: url('../../css/fonts/websymbols-regular-webfont.eot?#iefix') format('embedded-opentype'),
+                url('../../css/fonts/websymbols-regular-webfont.woff') format('woff'),
+                url('../../css/fonts/websymbols-regular-webfont.ttf') format('truetype'),
+                url('../../css/fonts/websymbols-regular-webfont.svg#WebSymbolsRegular') format('svg');
+            font-weight: normal;
+            font-style: normal;
+        }
+    
+        .symbol {
+            font-family: "WebSymbolsRegular";
+        }
+    
+        .bebas {
+            font-family: "BebasNeue";
+        }
+    
+        .trebuchet {
+            font-family: "TrebuchetMS";
+        }
+   body{
+        background-image: url('../../css/img/pattern.png');
+    }
+    .cabecera{
+        background-image: url('../../css/img/bakbaner.png');
+        background-position: -200px -200px;
+    }
+    .text-banner{
+        font-family: "BebasNeue";
+        text-shadow: 2px 2px 1px black;
+    }
+
+    .card{
+        @apply
+        flex-1
+        h-80
+        border-2
+        border-gray-200
+        shadow-md
+        bg-white
+        overflow-hidden
+        m-5
+        pl-5
+        pr-5
+        mt-10
+        cursor-pointer
+        transition
+        duration-300
+        hover:bg-black
+        rounded-2xl
+        max-[640px]:m-2
+        max-[640px]:h-20
+        md:h-40
+        md:m-2
+        lg:h-80
+        lg:m-5
+        ;
+    }
+   .card-icon{
+    font-family: "WebSymbolsRegular";
+    @apply
+    block
+    w-full
+    h-32
+    text-5xl
+    text-center
+    mt-12
+    pt-5
+    mx-auto
+    transition
+    duration-300
+    max-[640px]:pt-2.5  
+    max-[640px]:mt-0
+    max-[640px]:text-4xl
+   
+    md:h-20
+    md:mt-6
+    lg:mt-12
+    lg:h-32
+    md:pt-0
+    
+    ;
+   }
+   .card-category{
+    @apply
+    w-full
+    h-12
+    text-xl
+    font-bold
+    text-center
+    text-primary
+    transition
+    duration-300
+    lg:text-lg
+    md:text-base
+    md:h-6
+    lg:h-12
+    lg:text-xl
+    ;
+   }
+   .card-description{
+    font-family: "TrebuchetMS";
+    @apply
+    text-center
+    text-primary
+    text-base
+    transition
+    duration-300
+    md:text-sm
+    lg:block
+    lg:mt-1.5
+    md:hidden
+    md:h-6
+    xl:mt-1
+    xl:text-base
+
+
+   }
+
+   .articles-header{
+    font-family: "BebasNeue";
+    background: url('../../css/img/pxgray.png'),white;
+    @apply
+    block
+    w-full 
+    shadow-primary
+    h-16 
+    text-center 
+    text-4xl 
+    font-normal 
+    tracking-widest pt-3 
+    border
+    ;
+   }
+   .article-items{
+    @apply
+    w-full 
+    h-auto 
+    border 
+    border-gray-200 
+    m-10 
+    mx-auto 
+    p-2.5 
+    bg-white 
+    text-black 
+    shadow-md
+    ;
+
+   }
+   .article-data{
+    @apply
+            float-right
+            bg-gray-800
+            h-10
+            leading-6
+            p-2
+            text-white
+            -m-2.5
+            text-sm
+            rounded-bl-lg
+            max-[640px]:w-full
+            max-[640px]:mb-1
+            ;
+             span {
+                    @apply 
+                    m-2.5;
+                }
+                
+   }
+
+    .article-head a{
+    @apply
+    font-semibold text-blue-500
+     hover:underline
+    block 
+    text-2xl 
+    m-1;
+       }
+    
+.article-description{
+    @apply
+    block 
+    mt-3 
+    mb-3 
+    text-base 
+    font-sans 
+    font-normal
+    ;
+}
+   
+}
